@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Роадмап курса Жени Заварыкина</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@500;600;700;800&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Two tracks carry the course: violet = «Кто я» (inner work), green = «Моя цель» (concrete goal) */
+  --bg:#f4f3f1;--surface:#ffffff;--ink:#1d1f22;--muted:#6a6e74;--line:#dddad5;
+  --me:#6b4bd1;--me-soft:#ece7fb;
+  --goal:#13866a;--goal-soft:#dcf1ea;
+  --warn:#b8741a;--warn-soft:#fbefdc;
+  --display:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16171a;--surface:#1f2125;--ink:#ecebe8;--muted:#9a9ea5;--line:#33363c;
+    --me:#a48cff;--me-soft:#262040;--goal:#4fc9a3;--goal-soft:#15302a;--warn:#f0b056;--warn-soft:#3a2b14;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16171a;--surface:#1f2125;--ink:#ecebe8;--muted:#9a9ea5;--line:#33363c;
+  --me:#a48cff;--me-soft:#262040;--goal:#4fc9a3;--goal-soft:#15302a;--warn:#f0b056;--warn-soft:#3a2b14;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body);overflow-x:clip}
+.wrap{max-width:1080px;margin:0 auto;padding:40px 20px 72px;display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.15}
+h1{font-size:clamp(28px,4.4vw,42px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:22px;font-weight:700}
+h3{font-size:17px;font-weight:700}
+p{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+header{display:flex;flex-direction:column;gap:14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:13px;font-weight:500}
+.chip.me{border-color:var(--me);color:var(--me)}
+.chip.goal{border-color:var(--goal);color:var(--goal)}
+.chip.warn{border-color:var(--warn);color:var(--warn)}
+section{display:flex;flex-direction:column;gap:16px}
+.sec-head{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.sec-num{font-family:var(--display);font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card.me{border-top:4px solid var(--me)}
+.card.goal{border-top:4px solid var(--goal)}
+.big{font-family:var(--display);font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.label{font-size:13px;color:var(--muted);font-weight:500}
+ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.goalbox{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px}
+.prio{display:flex;gap:12px;align-items:flex-start}
+.prio b{font-family:var(--display);font-size:28px;line-height:1;color:var(--me)}
+/* weeks */
+.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}
+.week{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.week.me{border-top:4px solid var(--me)}
+.week.mid{border-top:4px solid;border-image:linear-gradient(90deg,var(--me),var(--goal)) 1}
+.week.goal{border-top:4px solid var(--goal)}
+.week.draft{border-style:dashed}
+.week .when{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--muted)}
+.task{border-radius:10px;padding:10px 12px;background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column;gap:2px;font-size:14px}
+.task .v{font-size:12px;font-weight:600;color:var(--muted)}
+.task .t{font-family:var(--display);font-weight:700;font-size:15px}
+.task ul{font-size:13px;margin-top:4px;gap:2px}
+.task.q{border-color:var(--warn);background:var(--warn-soft)}
+.task.new{border-style:dashed}
+.task.close{background:transparent;border-style:solid;border-color:var(--ink)}
+.bookend{background:var(--ink);color:var(--surface);border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px 20px;align-items:start}
+.bookend .when{font-size:12px;font-weight:600;opacity:.7}
+.bookend h3{color:var(--surface)}
+.bookend p{font-size:14px;opacity:.9}
+@media (max-width:640px){.bookend{grid-template-columns:1fr}}
+.pill{align-self:flex-start;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--ink);color:var(--surface)}
+.pill.later{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.barrel{display:grid;grid-template-columns:2fr 1fr 1fr;gap:0;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.barrel div{padding:14px 16px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.barrel .b1{background:var(--me-soft)}
+.barrel .b2{background:linear-gradient(90deg,var(--me-soft),var(--goal-soft))}
+.barrel .b3{background:var(--goal-soft)}
+.barrel b{font-family:var(--display);font-size:15px}
+@media (max-width:640px){.barrel{grid-template-columns:1fr}}
+.note{border-left:3px solid var(--line);padding:4px 0 4px 12px;font-size:14px;color:var(--muted)}
+.note.warn{border-color:var(--warn)}
+/* table */
+.tbl{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--display);font-size:13px;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:none}
+td b{font-family:var(--display)}
+.st{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.st.ok{border-color:var(--goal);color:var(--goal)}
+.st.q{border-color:var(--warn);color:var(--warn)}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.stage .when{font-size:12px;font-weight:600;color:var(--muted)}
+.stage.now{border-color:var(--ink)}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px}
+.qs{counter-reset:q;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:10px}
+.qs li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px 12px 46px;position:relative;font-size:15px}
+.qs li::before{counter-increment:q;content:counter(q);position:absolute;left:14px;top:12px;font-family:var(--display);font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+/* tabs */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:6px}
+.tab{font:600 15px var(--display);background:none;border:none;color:var(--muted);padding:10px 14px;border-bottom:3px solid transparent;cursor:pointer;margin-bottom:-1px;min-height:44px}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--me)}
+.tab:focus-visible,.sbtn:focus-visible,.ghost:focus-visible,.node:focus-visible{outline:2px solid var(--me);outline-offset:2px}
+.panel{display:flex;flex-direction:column;gap:44px}
+.panel[hidden]{display:none}
+#panel-map{gap:14px}
+.map-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
+.stage-switch{display:flex;flex-wrap:wrap;gap:6px}
+.sbtn,.ghost{font:500 14px var(--body);padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.sbtn[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.ghost{color:var(--muted)}
+.map-legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted);align-items:center}
+.map-legend i{display:inline-block;vertical-align:middle;margin-right:6px}
+.ln{width:26px;height:0;border-top:2px solid var(--muted)}
+.ln.new{border-top-style:dashed}
+.ln.later{border-top-style:dotted}
+.dot{width:10px;height:10px;border-radius:50%}
+.dot.mec{background:var(--me)}.dot.goalc{background:var(--goal)}.dot.qc{background:var(--warn)}
+.board-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:radial-gradient(circle,var(--line) 1px,transparent 1.2px) 0 0/22px 22px,var(--bg)}
+.board-fit{position:relative}
+.board{position:relative;width:1220px;height:700px;transform-origin:0 0}
+.band{position:absolute;left:0;right:0;pointer-events:none}
+.band.me{top:34px;height:300px;background:linear-gradient(180deg,var(--me-soft),transparent);opacity:.55}
+.band.goal{top:350px;height:340px;background:linear-gradient(0deg,var(--goal-soft),transparent);opacity:.65}
+.bandlabel{position:absolute;left:14px;font:700 12px var(--display);letter-spacing:.03em;pointer-events:none}
+.bandlabel.me{top:40px;color:var(--me)}.bandlabel.goal{top:672px;color:var(--goal)}
+.edges{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.edge{fill:none;stroke-width:2;transition:opacity .15s}
+.edge.me{stroke:var(--me)}.edge.goal{stroke:var(--goal)}.edge.core{stroke:var(--ink)}.edge.q{stroke:var(--warn)}
+.edge.new{stroke-dasharray:7 5}
+.edge.later{stroke-dasharray:2 5;opacity:.7}
+.elabel{font:500 11px var(--body);fill:var(--muted);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.node{position:absolute;width:160px;height:84px;padding:10px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.06);cursor:grab;user-select:none;touch-action:none;display:flex;flex-direction:column;justify-content:center;gap:3px;transition:opacity .15s,box-shadow .15s}
+.node:active{cursor:grabbing}
+.node .nt{font:700 14px/1.2 var(--display)}
+.node .ns{font-size:12px;color:var(--muted);line-height:1.3}
+.node.me{border-top:3px solid var(--me)}
+.node.goal{border-top:3px solid var(--goal)}
+.node.q{border:1px solid var(--warn);border-top:3px solid var(--warn);background:var(--warn-soft)}
+.node.new{border-style:dashed;border-top-style:solid}
+.node.later{border-style:dotted;border-top-style:solid}
+.node.cl{box-shadow:inset 0 0 0 1px var(--ink)}
+.node.core{background:var(--ink);color:var(--surface);border:none;width:170px;height:96px;text-align:center;align-items:center}
+.node.core .ns{color:var(--surface);opacity:.75}
+.colhead{position:absolute;top:10px;font:600 11px var(--display);letter-spacing:.03em;color:var(--muted)}
+.strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
+.strip.me{border-left:4px solid var(--me)}
+.strip.later{border-style:dotted}
+.strip-t{font:700 13px var(--display);margin-right:6px}
+.sitem{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);transition:opacity .15s}
+.sarr{color:var(--muted)}
+.node.sel{box-shadow:0 0 0 3px var(--me)}
+.dim{opacity:.18 !important}
+.info{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-height:118px}
+.info p,.info h3{max-width:80ch}
+@media (prefers-reduced-motion: reduce){.edge,.node{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Роадмап курса Жени Заварыкина</h1>
+  <p class="muted">Онлайн-курс на месяц: видео 0 и четыре недели по два видео, у каждой недели своя закрывашка. Собрано по созвонам 16.11 и 03.12.2026.</p>
+  <div class="meta">
+    <span class="chip me">Недели 1–2 · Кто я</span>
+    <span class="chip goal">Недели 3–4 · Моя цель</span>
+    <span class="chip">9 видео · 1 + 4×2</span>
+    <span class="chip warn">4-я неделя дорабатывается · созвон на следующей неделе</span>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Разделы">
+    <button class="tab" id="tab-btn-overview" role="tab" data-tab="overview">Обзор</button>
+    <button class="tab" id="tab-btn-map" role="tab" data-tab="map">Карта курса</button>
+  </nav>
+</header>
+
+<div class="panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-btn-overview">
+
+<section>
+  <div class="sec-head"><span class="sec-num">01</span><h2>Цель и приоритеты</h2></div>
+  <div class="goalbox">
+    <div>
+      <p class="label">Куда идём</p>
+      <p><b>Курс на месяц, который проходит без постоянного личного участия Жени:</b> видео, задания и проверка в чате. На выходе у человека есть цель, план, понимание, зачем она ему и что поможет, и сделанные первые шаги. Даже «нашёл, куда позвонить» — уже шаг.</p>
+    </div>
+    <div class="grid" style="gap:12px">
+      <div class="prio"><b>1</b><p>Человек уходит с осязаемым результатом: понял себя и начал двигаться к цели. Смена вектора — тоже результат</p></div>
+      <div class="prio"><b>2</b><p>Самоконтроль вместо внешнего контроля: на 4-й неделе участник ведёт себя сам, а не отчитывается Жене «шаг → отчёт»</p></div>
+      <div class="prio"><b>3</b><p>Не перенасытить и не переусложнить. Шаблонное забираем у Жени, его время идёт на обратную связь</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">02</span><h2>Что есть сейчас</h2></div>
+  <div class="grid g4">
+    <div class="card"><span class="label">Программа</span><span class="big">3,5 из 4 недель</span><p class="small">Видео 0, недели 1–3 разобраны по видео, заданиям и закрывашкам. 4-ю неделю закрываем на следующем созвоне.</p></div>
+    <div class="card"><span class="label">Участник</span><span class="big">4-я неделя</span><p class="small">Идёт к открытию своего бизнеса, в сотке уже 88 желаний. Но 4-я неделя свелась к «шаг → отчёт» перед Женей.</p></div>
+    <div class="card"><span class="label">Съёмка</span><span class="big">есть оператор</span><p class="small">Друг Жени готов снять ролики курса с минимальным монтажом.</p></div>
+    <div class="card"><span class="label">Коучинговый тариф</span><span class="big">на паузе</span><p class="small">Возвращаемся, когда онлайн-формат обкатаем.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">03</span><h2>Две дорожки и характер недель</h2></div>
+  <p class="small muted">Первые две недели человек работает с собой, последние две — с одной выбранной целью. Мостик между ними — раскраска сотки по сферам и колесо жизненного баланса: сферы из «юбилея» становятся спицами колеса.</p>
+  <div class="grid g2">
+    <div class="card me">
+      <h3 style="color:var(--me)">Дорожка 1 · Кто я</h3>
+      <p class="small muted">Какой я, что ценю, чем горжусь, чего хочу и чего не хочу, что даёт и забирает силы.</p>
+      <ul class="small"><li>Неделя 1 · познавательная</li><li>Неделя 2 · структурирующая</li><li>Итог: сотка желаний, «юбилей», сотка раскрашена по сферам</li></ul>
+    </div>
+    <div class="card goal">
+      <h3 style="color:var(--goal)">Дорожка 2 · Моя цель</h3>
+      <p class="small muted">Одна цель на оставшиеся две недели. Достичь её не обещаем, но запускаем процесс, который человек продолжит сам.</p>
+      <ul class="small"><li>Неделя 3 · действенная</li><li>Неделя 4 · мотивационная</li><li>Итог: паспорт цели, подшаги и первые сделанные шаги</li></ul>
+    </div>
+  </div>
+  <div class="barrel" aria-label="Схема месяца">
+    <div class="b1"><b>Недели 1–2 · «бочка»</b><span>Закрытое пространство: бумага, ручка, зеркала и вопросы. Посмотри на себя, попиши, послушай себя.</span></div>
+    <div class="b2"><b>Неделя 3 · действенная</b><span>Практические рельсы: выбрать цель, отсмартовать, разбить на шаги.</span></div>
+    <div class="b3"><b>Неделя 4 · мотивационная</b><span>Наружу: делать шаги и не сдаться на первом отказе.</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">04</span><h2>Структура курса</h2></div>
+  <div class="bookend">
+    <div><span class="when">Сразу после оплаты</span><h3>Видео 0 · Введение</h3></div>
+    <p>Видео про весь курс: зачем он создан, история появления, что будет происходить четыре недели и с чем будем работать. Задание — <b>бриф</b>: короткая анкета, чтобы зафиксировать, с каким запросом человек пришёл. К нему вернёмся в финале.</p>
+  </div>
+  <div class="weeks">
+    <div class="week me">
+      <span class="when">Неделя 1 · познавательная</span><h3>Знать себя</h3>
+      <div class="task"><span class="v">Видео 1 · Почему важно знать себя</span><span class="t">Мой портрет</span>
+        <ul><li>Описать себя по фото</li><li>Что увлекает, о чём думаю чаще всего</li><li>Три взгляда: роли</li><li>Чего я не хочу</li><li>Что даёт и забирает силы</li><li>Кто я из флоры и фауны</li></ul></div>
+      <div class="task"><span class="v">Видео 2 · Ценности и победы</span><span class="t">Фрирайтинг от руки</span>
+        <ul><li>Видеоинструкция: что такое фрирайтинг</li><li>5 своих ценностей</li><li>Достижения, которыми горжусь (≈10 побед)</li><li>Минута без обесценивания — видео или аудио</li><li>Ярлык или факт</li></ul></div>
+      <div class="task close new"><span class="v">Закрывашка</span><span class="t">Что я понял о себе за эту неделю</span><span class="small muted">Пробуем, по итогам решаем, оставлять ли</span></div>
+    </div>
+    <div class="week me">
+      <span class="when">Неделя 2 · структурирующая</span><h3>Чего я хочу</h3>
+      <div class="task"><span class="v">Видео 1 · Разрешить себе хотеть</span><span class="t">100 желаний</span>
+        <ul><li>Лист с пустыми строками 1–100</li><li>Пометки «моё / сомневаюсь / чужое»</li><li>Дописывается весь курс; минимум 30 — чтобы пройти дальше</li></ul></div>
+      <div class="task"><span class="v">Видео 2 · Какую жизнь я хочу построить</span><span class="t">Мой юбилей</span>
+        <ul><li>Видеоинструкция с эмоциональным зарядом + текст</li><li>Запись 3–5 минут одним потоком, без перерывов</li></ul></div>
+      <div class="task close"><span class="v">Закрывашка</span><span class="t">Послушай и раскрась</span>
+        <ul><li>Переслушать «юбилей» и выписать сферы, которые услышал</li><li>Вернуться к сотке и раскрасить желания маркерами по этим сферам</li></ul></div>
+    </div>
+    <div class="week mid">
+      <span class="when">Неделя 3 · действенная</span><h3>От желания к цели</h3>
+      <div class="task"><span class="v">Видео 1 · Как выбрать и сформулировать цель</span><span class="t">Колесо жизненного баланса</span>
+        <ul><li>Сферы из «юбилея» — спицы колеса</li><li>Оценить каждую 0–10, соединить точки, увидеть перекос</li><li>Выбрать спицу и цель из неё на две недели</li></ul></div>
+      <div class="task"><span class="v">Видео 2 · Паспорт цели</span><span class="t">Отсмартовать</span>
+        <ul><li>SMART или КОНЕЦ — выбираем одно</li><li>Фильтр: зачем мне это, что даст, как пойму, что достиг</li></ul></div>
+      <div class="task close"><span class="v">Закрывашка</span><span class="t">Разбить цель на подшаги</span><span class="small">Цель с выбранной спицы → подцели и конкретные шаги</span></div>
+    </div>
+    <div class="week goal draft">
+      <span class="when">Неделя 4 · мотивационная · дорабатывается</span><h3>Не сдаться</h3>
+      <div class="task new"><span class="v">Сквозное с первого дня недели</span><span class="t">Утренний фокус · вечерний итог</span>
+        <ul><li>Утром: на чём фокусируюсь, что сделаю сегодня</li><li>Вечером: получилось или нет и почему</li><li>1–3 одинаковых вопроса, от руки</li></ul></div>
+      <div class="task new"><span class="v">Видео 1</span><span class="t">Искусство маленьких шагов</span><span>Не есть слона целиком, начинать с лягушки</span></div>
+      <div class="task new"><span class="v">Видео 2</span><span class="t">Что поможет не сдаться</span><span>Как держать тонус и не сломаться на первом отказе. Задание ждём от Жени</span></div>
+      <div class="task q"><span class="v">Закрывашка</span><span class="t">Пока пусто</span><span>Нужна полезняшка, которая подойдёт целям любого масштаба</span></div>
+    </div>
+  </div>
+  <div class="bookend">
+    <div><span class="when">Финал</span><h3>Было → стало</h3></div>
+    <p>Рефрен: вернуться к себе из 1-й недели и к своему брифу, сравнить, с чем пришёл и где сейчас. Завершайку всего курса Женя ещё продумает.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">05</span><h2>Подача и ритм недели</h2></div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Когда</th><th>Что происходит</th><th>Кто</th></tr></thead>
+      <tbody>
+        <tr><td><b>После оплаты</b></td><td>Видео 0 и бриф</td><td>Участник</td></tr>
+        <tr><td><b>Понедельник</b></td><td>Первое видео недели, после него задание текстом. Где нужен показ или эмоциональный заряд (фрирайтинг, юбилей), задание дублируется видеоинструкцией</td><td>Участник</td></tr>
+        <tr><td><b>Среда</b></td><td>Второе видео открывается только после сдачи первого задания</td><td>Участник</td></tr>
+        <tr><td><b>До 3 дней</b></td><td>Проверка заданий и обратная связь в чате</td><td>Женя</td></tr>
+        <tr><td><b>Конец недели</b></td><td>Закрывашка недели уходит Жене, Женя отвечает и помогает со следующим шагом</td><td>Оба</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">06</span><h2>Договорённости по заданиям</h2></div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Задание</th><th>Что решили</th><th>Статус</th></tr></thead>
+      <tbody>
+        <tr><td><b>Мой портрет</b></td><td>Одно задание из нескольких мини-упражнений. Добавились «чего я не хочу» (не хочу в найм, не хочу бухгалтерию), «что даёт и забирает силы» и творческое «кто я из флоры и фауны». Три взгляда переехали сюда.</td><td><span class="st ok">Решено</span></td></tr>
+        <tr><td><b>Фрирайтинг</b></td><td>Видеоинструкция: ставишь таймер на 5 минут и быстро пишешь от руки, не обращая внимания на ошибки. Все письменные задания курса — от руки.</td><td><span class="st ok">Решено</span></td></tr>
+        <tr><td><b>Ценности и победы</b></td><td>Смысл: мы замечаем, что не получилось, а свои победы «замыливаем». В списке видно: «у меня всё более-менее в порядке».</td><td><span class="st ok">Решено</span></td></tr>
+        <tr><td><b>100 желаний</b></td><td>Лист с пронумерованными пустыми строками 1–100: видно, сколько осталось. Сотку дописывают весь курс, но первые 30 сдают на этой неделе — это порог для перехода дальше.</td><td><span class="st ok">Решено</span></td></tr>
+        <tr><td><b>Мой юбилей</b></td><td>Видеоинструкция, чтобы зарядить, плюс текст. Поток мыслей без перерывов — инструкцию нужно сделать очень хорошей. Новое для Жени: человек анализирует себя сам, переслушивая запись.</td><td><span class="st ok">Решено</span></td></tr>
+        <tr><td><b>Раскраска сотки</b></td><td>Из «юбилея» выписать сферы (богатство, семья, свобода…) и раскрасить ими сотку. Так видно, куда перекос. Вместо «5 приоритетов».</td><td><span class="st ok">Решено</span></td></tr>
+        <tr><td><b>Колесо баланса</b></td><td>Сферы из раскраски становятся спицами. Обычно у взрослого 6–9 сфер. Подтягиваешь одну спицу — подтягиваются и остальные. Нужна подводка; связку со 2-й неделей Женя ещё помозгует.</td><td><span class="st q">Доработать подводку</span></td></tr>
+        <tr><td><b>Паспорт цели</b></td><td>Цель через SMART или КОНЕЦ — выбираем один метод. Метод работает как фильтр достижимости: не «марафон через месяц».</td><td><span class="st q">Выбрать метод</span></td></tr>
+        <tr><td><b>Фокус и итог</b></td><td>Сквозное упражнение на всю 4-ю неделю: 1–3 одинаковых вопроса утром и вечером, от руки. Заменяет режим «шаг → отчёт Жене».</td><td><span class="st">Формулируем вопросы</span></td></tr>
+        <tr><td><b>Бонус на выходе</b></td><td>Идея Валеры: по «юбилею» нейросеть делает картинку — человек в окружении того, что сам себе нафантазировал, — плюс короткий текстовый разбор.</td><td><span class="st">Идея</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">07</span><h2>Кто что делает</h2></div>
+  <div class="who">
+    <div class="card"><h3>Женя</h3><ul class="small">
+      <li>Наполнение видео и упражнения на 4-ю неделю</li>
+      <li>Видео курса — снимаем с другом-оператором</li>
+      <li>Проверка заданий и обратная связь в чате</li>
+      <li>Выбор метода для паспорта цели: SMART или КОНЕЦ</li>
+    </ul></div>
+    <div class="card"><h3>Валера</h3><ul class="small">
+      <li>Роадмап и карта курса</li>
+      <li>Упаковка заданий и подачи</li>
+      <li>Бонус-визуализация «юбилея»</li>
+      <li>Дальше — автоматизация процессов без участия Жени</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">08</span><h2>Этапы</h2></div>
+  <div class="stages">
+    <div class="stage now"><span class="pill">Сейчас</span><span class="when">Декабрь</span><h3>Закрыть 4-ю неделю</h3><ul class="small">
+      <li>Задание и закрывашка к «Что поможет не сдаться»</li>
+      <li>Вопросы утреннего фокуса и вечернего итога</li>
+      <li>Завершайка курса</li>
+    </ul></div>
+    <div class="stage"><span class="pill later">Далее</span><span class="when">После сборки</span><h3>Шлифовка и наполнение</h3><ul class="small">
+      <li>Тексты видео и заданий</li>
+      <li>Вопросы брифа</li>
+      <li>Подводка к колесу баланса</li>
+    </ul></div>
+    <div class="stage"><span class="pill later">Далее</span><span class="when">Съёмка</span><h3>Упаковка</h3><ul class="small">
+      <li>9 видео и видеоинструкции</li>
+      <li>Задания в едином виде</li>
+      <li>Бонус на выходе</li>
+    </ul></div>
+    <div class="stage"><span class="pill later">По итогам</span><span class="when">Первый поток</span><h3>Обкатка и масштаб</h3><ul class="small">
+      <li>Где люди буксуют и теряют мотивацию</li>
+      <li>Автоматизация без участия Жени</li>
+      <li>Коучинговый тариф</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">09</span><h2>Открытые вопросы</h2></div>
+  <ol class="qs">
+    <li>4-я неделя: задание и закрывашка к «Что поможет не сдаться», полезняшка для целей любого масштаба</li>
+    <li>Вопросы утреннего фокуса и вечернего итога: какие 1–3 вопроса</li>
+    <li>Паспорт цели: SMART или КОНЕЦ</li>
+    <li>Подводка к колесу баланса и связка со 2-й неделей</li>
+    <li>Бриф: какие вопросы задаём сразу после оплаты</li>
+    <li>Закрывашка 1-й недели «Что я понял о себе»: оставляем ли</li>
+    <li>Завершайка всего курса</li>
+    <li>Где участник смотрит видео и сдаёт задания</li>
+  </ol>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">10</span><h2>Идеи на потом</h2></div>
+  <div class="grid g2">
+    <div class="card"><h3>Групповая динамика</h3><p class="small">Общий чат, где участники делятся успехами и неудачами. Работает эффект «не ударить в грязь лицом перед другими».</p></div>
+    <div class="card"><h3>Отдельный продукт на достижение</h3><p class="small">2–3 месяца или 100 дней, без самопознания: инструменты, шаги, отчёты в группе, разбор «что помогло, что помешало».</p></div>
+    <div class="card"><h3>Чат после курса</h3><p class="small">Месяц обучения плюс доступ к общему чату на два месяца. Сомнение Валеры: за что человек платит второй месяц, если обратной связи там нет.</p></div>
+  </div>
+</section>
+
+</div>
+
+<div class="panel" id="panel-map" role="tabpanel" aria-labelledby="tab-btn-map">
+  <div class="map-bar">
+    <div class="stage-switch" role="group" aria-label="Неделя">
+      <button class="sbtn" data-stage="0">Всё</button>
+      <button class="sbtn" data-stage="1">Неделя 1</button>
+      <button class="sbtn" data-stage="2">Неделя 2</button>
+      <button class="sbtn" data-stage="3">Неделя 3</button>
+      <button class="sbtn" data-stage="4">Неделя 4</button>
+    </div>
+    <button class="ghost" id="reset-layout">Вернуть расположение</button>
+  </div>
+  <div class="map-legend">
+    <span><i class="ln"></i>решено</span>
+    <span><i class="ln new"></i>формируется</span>
+    <span><i class="ln later"></i>идея</span>
+    <span><i class="dot mec"></i>Кто я</span>
+    <span><i class="dot goalc"></i>Моя цель</span>
+    <span><i class="dot qc"></i>под вопросом</span>
+  </div>
+  <div class="strip me">
+    <span class="strip-t">Месяц</span>
+    <span class="sitem" data-stg="1">Неделя 1: познавательная</span><span class="sarr">→</span>
+    <span class="sitem" data-stg="2">Неделя 2: структурирующая</span><span class="sarr">→</span>
+    <span class="sitem" data-stg="3">Неделя 3: действенная</span><span class="sarr">→</span>
+    <span class="sitem" data-stg="4">Неделя 4: мотивационная</span>
+  </div>
+  <div class="board-wrap" id="board-wrap">
+    <div class="board-fit" id="board-fit"><div class="board" id="board">
+      <div class="band me"></div><div class="band goal"></div>
+      <span class="bandlabel me">Дорожка 1 · Кто я</span><span class="bandlabel goal">Дорожка 2 · Моя цель</span>
+      <svg class="edges" id="edges" aria-hidden="true"></svg>
+    </div></div>
+  </div>
+  <aside class="info" id="info" aria-live="polite">
+    <p class="label" id="info-kicker">Как пользоваться</p>
+    <h3 id="info-title">Нажми на блок</h3>
+    <p class="small" id="info-text">Блоки можно перетаскивать. Нажатие подсвечивает, из чего задание вырастает и куда ведёт. Кнопки недель сверху показывают, что происходит на каждой неделе.</p>
+    <div class="small muted" id="info-stage"></div>
+  </aside>
+  <div class="strip later">
+    <span class="strip-t">Каждую неделю</span>
+    <span class="sitem">Пн — видео 1 и задание</span><span class="sarr">→</span>
+    <span class="sitem">Ср — видео 2 после сдачи</span><span class="sarr">→</span>
+    <span class="sitem">Проверка до 3 дней</span><span class="sarr">→</span>
+    <span class="sitem">Закрывашка и ответ Жени</span>
+  </div>
+</div>
+
+<footer>Роадмап · Женя Заварыкин × Валера Подгайный · 16.11.2026, обновлено 03.12.2026</footer>
+</div>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  function showTab(name){
+    if(name!=='map')name='overview';
+    tabs.forEach(function(t){t.setAttribute('aria-selected',t.dataset.tab===name?'true':'false');});
+    document.getElementById('panel-overview').hidden=name!=='overview';
+    document.getElementById('panel-map').hidden=name!=='map';
+    if(name==='map'){fit();drawEdges();}
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    try{history.replaceState(null,'','#'+t.dataset.tab);}catch(e){location.hash=t.dataset.tab;}
+    showTab(t.dataset.tab);
+  });});
+  window.addEventListener('hashchange',function(){showTab(location.hash.slice(1));});
+
+  var STAGES={1:'Неделя 1',2:'Неделя 2',3:'Неделя 3',4:'Неделя 4'};
+  // c: me | goal | q | core ; st: live | new | later ; cl: закрывашка
+  var NODES=[
+    {id:'intro',x:14,y:292,sz:'core',t:'Видео 0 · Введение',s:'Про весь курс + бриф',c:'core',st:'live',stg:[1],d:'Видео про весь курс: зачем создан, история появления, что будет происходить четыре недели. Задание — бриф сразу после оплаты: с каким запросом человек пришёл. Вопросы брифа ещё предстоит составить.'},
+    {id:'portrait',x:210,y:66,t:'Мой портрет',s:'Видео 1 · почему важно знать себя',c:'me',st:'live',stg:[1],d:'Одно задание из мини-упражнений: описать себя по фото; что увлекает, о чём думаю чаще всего; три взгляда (роли); чего я не хочу; что даёт и забирает силы; кто я из флоры и фауны.'},
+    {id:'values',x:210,y:170,t:'Ценности и победы',s:'Видео 2 · фрирайтинг от руки',c:'me',st:'live',stg:[1],d:'Видео про ценности и про то, что свои победы мы «замыливаем». Видеоинструкция по фрирайтингу (таймер на 5 минут, быстро от руки). Задания: 5 ценностей, достижения, которыми горжусь (≈10), минута без обесценивания (видео или аудио), «ярлык или факт».'},
+    {id:'close1',x:210,y:258,t:'Что я понял о себе',s:'Закрывашка недели 1',c:'me',st:'new',cl:1,stg:[1],d:'Закрывашка 1-й недели: ответить, что я понял о себе за эту неделю. Пробуем, по итогам решаем, оставлять ли.'},
+    {id:'wishes',x:420,y:66,t:'100 желаний',s:'Видео 1 · разрешить себе хотеть',c:'me',st:'live',stg:[2],d:'Лист с пустыми строками 1–100, пометки «моё / сомневаюсь / чужое». Сотку дописывают весь курс, но минимум 30 желаний нужно сдать на этой неделе, чтобы пройти дальше.'},
+    {id:'jubilee',x:420,y:170,t:'Мой юбилей',s:'Видео 2 · какую жизнь я хочу',c:'me',st:'live',stg:[2],d:'Видео про то, зачем визуализировать и мечтать (некоторые мечты должны быть недостижимыми). Видеоинструкция с эмоциональным зарядом плюс текст. Запись 3–5 минут одним потоком, без перерывов.'},
+    {id:'paint',x:420,y:376,t:'Послушай и раскрась',s:'Закрывашка недели 2',c:'goal',st:'live',cl:1,stg:[2,3],d:'Переслушать свой «юбилей» и выписать сферы, которые услышал (богатство, семья, свобода…). Вернуться к сотке и раскрасить желания маркерами по этим сферам. Становится видно, куда перекос.'},
+    {id:'kzb',x:630,y:376,t:'Колесо баланса',s:'Видео 1 · как выбрать цель',c:'goal',st:'live',stg:[3],d:'Сферы из раскраски — спицы колеса. Оценить каждую от 0 до 10, соединить точки, увидеть перекос и выбрать спицу, которую будешь натягивать. Цель — из сотки или новая. Нужна подводка; связку со 2-й неделей Женя ещё помозгует.'},
+    {id:'passport',x:630,y:480,t:'Паспорт цели',s:'Видео 2 · SMART или КОНЕЦ',c:'q',st:'live',stg:[3],d:'Отсмартовать цель одним методом — SMART или КОНЕЦ, выбор за Женей. Метод работает как фильтр достижимости: зачем мне эта цель, что она даст, как я пойму, что достиг.'},
+    {id:'steps3',x:630,y:584,t:'Разбить на подшаги',s:'Закрывашка недели 3',c:'goal',st:'live',cl:1,stg:[3],d:'Цель с выбранной спицы разбить на подцели и конкретные шаги — вплоть до «узнать номер и позвонить».'},
+    {id:'focus',x:840,y:376,t:'Фокус · итог',s:'Сквозное на всю неделю',c:'goal',st:'new',stg:[4],d:'С первого дня 4-й недели: утром — на чём фокусируюсь и что сделаю сегодня, вечером — получилось или нет и почему. 1–3 одинаковых вопроса, от руки. Самоконтроль вместо отчётов Жене.'},
+    {id:'small',x:840,y:480,t:'Маленькие шаги',s:'Видео 1 · искусство маленьких шагов',c:'goal',st:'new',stg:[4],d:'Не есть слона целиком, начинать с лягушки. Как двигаться к цели небольшими шагами.'},
+    {id:'nogive',x:840,y:584,t:'Не сдаться',s:'Видео 2 · задание ждём от Жени',c:'q',st:'new',stg:[4],d:'Инструменты, которые помогают держать тонус и не сломаться на первом отказе. Задание и закрывашку ждём от Жени; нужна полезняшка, которая подойдёт целям любого масштаба.'},
+    {id:'bonus',x:840,y:170,t:'Бонус: визуализация',s:'Картинка «юбилея» и разбор',c:'me',st:'later',stg:[4],d:'Идея Валеры: по заданию «Мой юбилей» нейросеть делает картинку — человек в окружении того, что сам себе нафантазировал, — плюс короткий текстовый разбор. Отдаём на выходе.'},
+    {id:'final',x:1036,y:292,sz:'core',t:'Финал',s:'Было → стало: с чем пришёл и где сейчас',c:'core',st:'live',stg:[4],d:'Рефрен: вернуться к себе из 1-й недели и к брифу, сравнить. Результатом может быть и смена вектора. Завершайку всего курса Женя ещё продумает.'}
+  ];
+  var EDGES=[
+    ['intro','portrait','me','live'],['portrait','values','me','live'],['values','close1','me','new'],
+    ['close1','wishes','me','live'],['wishes','jubilee','me','live'],
+    ['jubilee','paint','goal','live','переслушать'],['wishes','paint','goal','live'],
+    ['paint','kzb','goal','live','сферы = спицы'],['kzb','passport','goal','live'],['passport','steps3','goal','live'],
+    ['steps3','small','goal','new'],['steps3','focus','goal','new'],['small','nogive','goal','new'],
+    ['focus','final','goal','new'],['nogive','final','goal','new'],
+    ['jubilee','bonus','me','later'],['bonus','final','me','later'],
+    ['portrait','final','core','live','рефрен: было → стало','over']
+  ];
+  var COLS=[[20,'Старт'],[210,'Неделя 1'],[420,'Неделя 2'],[630,'Неделя 3'],[840,'Неделя 4'],[1036,'Финал']];
+
+  var board=document.getElementById('board'),svg=document.getElementById('edges');
+  var KEY='zav-roadmap-layout-v2',saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){saved={};}
+  COLS.forEach(function(c){var h=document.createElement('div');h.className='colhead';h.style.left=c[0]+'px';h.textContent=c[1];board.appendChild(h);});
+  var byId={};
+  NODES.forEach(function(n){
+    n.x0=n.x;n.y0=n.y;
+    if(saved[n.id]){n.x=saved[n.id][0];n.y=saved[n.id][1];}
+    var el=document.createElement('div');
+    el.className='node '+n.c+' '+n.st+(n.sz?' '+n.sz:'')+(n.cl?' cl':'');
+    el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label',n.t);
+    el.innerHTML='<span class="nt"></span><span class="ns"></span>';
+    el.querySelector('.nt').textContent=n.t;el.querySelector('.ns').textContent=n.s;
+    board.appendChild(el);n.el=el;byId[n.id]=n;place(n);
+  });
+  function place(n){n.el.style.left=n.x+'px';n.el.style.top=n.y+'px';}
+  function saveLayout(){var o={};NODES.forEach(function(n){o[n.id]=[n.x,n.y];});try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
+
+  function box(n){return {x:n.x,y:n.y,w:n.el.offsetWidth,h:n.el.offsetHeight};}
+  function clip(b,px,py){var cx=b.x+b.w/2,cy=b.y+b.h/2,dx=px-cx,dy=py-cy;if(!dx&&!dy)return [cx,cy];
+    var sx=dx?(b.w/2+4)/Math.abs(dx):Infinity,sy=dy?(b.h/2+4)/Math.abs(dy):Infinity,s=Math.min(sx,sy);return [cx+dx*s,cy+dy*s];}
+  var NS='http://www.w3.org/2000/svg';
+  function cssVar(c){return getComputedStyle(document.documentElement).getPropertyValue(c==='me'?'--me':c==='goal'?'--goal':c==='q'?'--warn':'--ink');}
+  function drawEdges(){
+    if(document.getElementById('panel-map').hidden)return;
+    while(svg.firstChild)svg.removeChild(svg.firstChild);
+    var defs=document.createElementNS(NS,'defs');
+    ['me','goal','q','core'].forEach(function(c){
+      var m=document.createElementNS(NS,'marker');
+      m.setAttribute('id','ar-'+c);m.setAttribute('viewBox','0 0 10 10');m.setAttribute('refX','8');m.setAttribute('refY','5');
+      m.setAttribute('markerWidth','7');m.setAttribute('markerHeight','7');m.setAttribute('orient','auto-start-reverse');
+      var p=document.createElementNS(NS,'path');p.setAttribute('d','M0,0 L10,5 L0,10 z');p.style.fill=cssVar(c);
+      m.appendChild(p);defs.appendChild(m);
+    });
+    svg.appendChild(defs);
+    EDGES.forEach(function(e){
+      var a=byId[e[0]],b=byId[e[1]],ba=box(a),bb=box(b);
+      var ca=[ba.x+ba.w/2,ba.y+ba.h/2],cb=[bb.x+bb.w/2,bb.y+bb.h/2];
+      var p1=clip(ba,cb[0],cb[1]),p2=clip(bb,ca[0],ca[1]);
+      var dx=p2[0]-p1[0],dy=p2[1]-p1[1],k=.35,c1,c2;
+      if(e[5]==='over'){var top=Math.min(ba.y,bb.y)-48;p1=[ba.x+ba.w/2,ba.y-4];p2=[bb.x+bb.w/2,bb.y-4];c1=[p1[0]+80,top];c2=[p2[0]-80,top];}
+      else if(Math.abs(dx)>Math.abs(dy)){c1=[p1[0]+dx*k,p1[1]];c2=[p2[0]-dx*k,p2[1]];}
+      else{c1=[p1[0],p1[1]+dy*k];c2=[p2[0],p2[1]-dy*k];}
+      var path=document.createElementNS(NS,'path');
+      path.setAttribute('d','M'+p1+' C'+c1+' '+c2+' '+p2);
+      path.setAttribute('class','edge '+e[2]+' '+e[3]);
+      path.setAttribute('marker-end','url(#ar-'+e[2]+')');
+      svg.appendChild(path);e.el=path;
+      if(e[4]){var t=document.createElementNS(NS,'text');t.setAttribute('class','elabel');
+        var mx=(p1[0]+3*c1[0]+3*c2[0]+p2[0])/8,my=(p1[1]+3*c1[1]+3*c2[1]+p2[1])/8;
+        t.setAttribute('x',mx);t.setAttribute('y',my-4);t.setAttribute('text-anchor','middle');t.textContent=e[4];svg.appendChild(t);e.lab=t;}
+      else e.lab=null;
+    });
+    applyHighlight();
+  }
+
+  var selected=null,stage=0;
+  function pathSet(id){
+    var nodes={},edges={};nodes[id]=1;
+    function walk(dir){var q=[id],seen={};seen[id]=1;
+      while(q.length){var cur=q.shift();EDGES.forEach(function(e,i){
+        if(e[5]==='over')return;
+        var from=dir?e[0]:e[1],to=dir?e[1]:e[0];
+        if(from===cur){edges[i]=1;nodes[to]=1;if(!seen[to]){seen[to]=1;q.push(to);}}
+      });}}
+    walk(true);walk(false);return {nodes:nodes,edges:edges};
+  }
+  function inStage(n){return n.stg.indexOf(stage)>=0;}
+  function applyHighlight(){
+    var ps=selected?pathSet(selected):null;
+    NODES.forEach(function(n){var on=true;if(ps)on=!!ps.nodes[n.id];else if(stage)on=inStage(n);
+      n.el.classList.toggle('dim',!on);n.el.classList.toggle('sel',n.id===selected);});
+    EDGES.forEach(function(e,i){if(!e.el)return;var on=true;
+      if(ps)on=!!ps.edges[i];else if(stage)on=inStage(byId[e[0]])&&inStage(byId[e[1]]);
+      e.el.classList.toggle('dim',!on);if(e.lab)e.lab.classList.toggle('dim',!on);});
+    [].slice.call(document.querySelectorAll('.sitem[data-stg]')).forEach(function(el){
+      var st=el.dataset.stg.split(' ').map(Number);el.classList.toggle('dim',!!stage&&!selected&&st.indexOf(stage)<0);});
+  }
+  var STATUS={live:'Решено',new:'Формируется',later:'Идея'};
+  var STAGE_TEXT={1:'Познавательная: видео 0 и бриф, «Мой портрет», ценности и победы, закрывашка «Что я понял о себе».',2:'Структурирующая: 100 желаний, «Мой юбилей», закрывашка — переслушать и раскрасить сотку по сферам.',3:'Действенная: колесо баланса, паспорт цели, закрывашка — разбить цель на подшаги.',4:'Мотивационная: утренний фокус и вечерний итог всю неделю, маленькие шаги, что поможет не сдаться, финал. Дорабатываем на следующем созвоне.'};
+  function showInfo(n){
+    var k=document.getElementById('info-kicker'),t=document.getElementById('info-title'),x=document.getElementById('info-text'),s=document.getElementById('info-stage');
+    if(!n){
+      if(stage){k.textContent=STAGES[stage];t.textContent=NODES.filter(inStage).map(function(m){return m.t;}).join(' · ');
+        x.textContent=STAGE_TEXT[stage];s.textContent='';}
+      else{k.textContent='Как пользоваться';t.textContent='Нажми на блок';
+        x.textContent='Блоки можно перетаскивать. Нажатие подсвечивает, из чего задание вырастает и куда ведёт. Кнопки недель сверху показывают, что происходит на каждой неделе.';s.textContent='';}
+      return;
+    }
+    k.textContent=STATUS[n.st]+(n.c==='q'?' · под вопросом':'')+(n.cl?' · закрывашка':'');t.textContent=n.t;x.textContent=n.d;
+    s.textContent=n.stg.map(function(i){return STAGES[i];}).join(', ');
+  }
+
+  var scale=1,BW=1220,BH=700;
+  function fit(){var w=document.getElementById('board-wrap').clientWidth;scale=Math.max(.62,Math.min(1,(w-2)/BW));
+    board.style.transform='scale('+scale+')';var f=document.getElementById('board-fit');f.style.width=(BW*scale)+'px';f.style.height=(BH*scale)+'px';}
+  var drag=null;
+  NODES.forEach(function(n){
+    n.el.addEventListener('pointerdown',function(ev){if(ev.button!==0)return;
+      drag={n:n,sx:ev.clientX,sy:ev.clientY,ox:n.x,oy:n.y,moved:false};try{n.el.setPointerCapture(ev.pointerId);}catch(e){}});
+    n.el.addEventListener('pointermove',function(ev){if(!drag||drag.n!==n)return;
+      var dx=(ev.clientX-drag.sx)/scale,dy=(ev.clientY-drag.sy)/scale;
+      if(!drag.moved&&Math.abs(dx)+Math.abs(dy)<4)return;drag.moved=true;
+      n.x=Math.max(0,Math.min(board.offsetWidth-n.el.offsetWidth,drag.ox+dx));
+      n.y=Math.max(0,Math.min(board.offsetHeight-n.el.offsetHeight,drag.oy+dy));place(n);drawEdges();});
+    function end(){if(!drag||drag.n!==n)return;if(drag.moved)saveLayout();else select(n.id);drag=null;}
+    n.el.addEventListener('pointerup',end);
+    n.el.addEventListener('pointercancel',function(){drag=null;});
+    n.el.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();select(n.id);}});
+  });
+  function select(id){selected=(selected===id)?null:id;showInfo(selected?byId[selected]:null);applyHighlight();}
+  board.addEventListener('click',function(ev){if(ev.target===board||ev.target===svg){selected=null;showInfo(null);applyHighlight();}});
+
+  var sbtns=[].slice.call(document.querySelectorAll('.sbtn'));
+  function setStage(s){stage=s;selected=null;
+    sbtns.forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.stage===s?'true':'false');});
+    showInfo(null);applyHighlight();}
+  sbtns.forEach(function(b){b.addEventListener('click',function(){setStage(+b.dataset.stage);});});
+  setStage(0);
+  document.getElementById('reset-layout').addEventListener('click',function(){
+    NODES.forEach(function(n){n.x=n.x0;n.y=n.y0;place(n);});try{localStorage.removeItem(KEY);}catch(e){}drawEdges();});
+  window.addEventListener('resize',function(){fit();drawEdges();});
+  if(window.matchMedia)try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',drawEdges);}catch(e){}
+  showTab(location.hash.slice(1));
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawEdges);
+})();
+</script>
+</body>
+</html>
